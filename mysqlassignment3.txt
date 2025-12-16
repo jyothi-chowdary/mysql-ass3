@@ -1,0 +1,85 @@
+Enter password: *********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 14
+Server version: 8.0.44 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> show databases;
++-------------------------+
+| Database                |
++-------------------------+
+| information_schema      |
+| institute               |
+| mysql                   |
+| performance_schema      |
+| sadabadschoolmanagement |
+| sys                     |
++-------------------------+
+6 rows in set (0.00 sec)
+
+mysql> use institute;
+Database changed
+mysql> use employee;
+ERROR 1049 (42000): Unknown database 'employee'
+mysql> USE institute;
+Database changed
+mysql> SELECT * FROM employee;
+Empty set (0.00 sec)
+
+mysql> ALTER TABLE employee ADD COLUMN id INT AUTO_INCREMENT PRIMARY KEY FIRST;
+Query OK, 0 rows affected (0.06 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employee (e_nsme,email,mobile,location) VALUES ('Sita','sita@gmail.com','9876501234','Chennai'),('Ravi','ravi@gmail.com','9876543210','Hyderabad'),('Anu','anu@gmail.com','9876512345','Bangalore');
+Query OK, 3 rows affected (0.02 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> INSERT INTO employee (e_nsme,email,mobile,location) VALUES ('Mohan','mohan@gmail.com','9876523456','Mumbai'); INSERT INTO employee (e_nsme,email,mobile,location) VALUES ('Raja','raja@gmail.com','9876534567','Delhi');
+Query OK, 1 row affected (0.01 sec)
+
+Query OK, 1 row affected (0.00 sec)
+
+mysql> SELECT * FROM employee;
++----+--------+-----------------+------------+-----------+
+| id | e_nsme | email           | mobile     | location  |
++----+--------+-----------------+------------+-----------+
+|  1 | Sita   | sita@gmail.com  | 9876501234 | Chennai   |
+|  2 | Ravi   | ravi@gmail.com  | 9876543210 | Hyderabad |
+|  3 | Anu    | anu@gmail.com   | 9876512345 | Bangalore |
+|  4 | Mohan  | mohan@gmail.com | 9876523456 | Mumbai    |
+|  5 | Raja   | raja@gmail.com  | 9876534567 | Delhi     |
++----+--------+-----------------+------------+-----------+
+5 rows in set (0.00 sec)
+
+mysql> UPDATE employee SET location='Pune' WHERE e_nsme='Ravi';
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM employee WHERE e_nsme='Ravi';
++----+--------+----------------+------------+----------+
+| id | e_nsme | email          | mobile     | location |
++----+--------+----------------+------------+----------+
+|  2 | Ravi   | ravi@gmail.com | 9876543210 | Pune     |
++----+--------+----------------+------------+----------+
+1 row in set (0.00 sec)
+
+mysql> DELETE FROM employee WHERE e_nsme='Anu';
+Query OK, 1 row affected (0.02 sec)
+
+mysql> SELECT * FROM employee;
++----+--------+-----------------+------------+----------+
+| id | e_nsme | email           | mobile     | location |
++----+--------+-----------------+------------+----------+
+|  1 | Sita   | sita@gmail.com  | 9876501234 | Chennai  |
+|  2 | Ravi   | ravi@gmail.com  | 9876543210 | Pune     |
+|  4 | Mohan  | mohan@gmail.com | 9876523456 | Mumbai   |
+|  5 | Raja   | raja@gmail.com  | 9876534567 | Delhi    |
++----+--------+-----------------+------------+----------+
+4 rows in set (0.00 sec)
